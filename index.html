@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LA Pest Co. — West Coast Pest Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ocean-deep:#0E4749;
+    --ocean-mid:#146B66;
+    --ocean-pale:#DCEEEA;
+    --sunset-orange:#FF6B4A;
+    --sunset-orange-dark:#E8532F;
+    --golden:#FFB92B;
+    --palm:#2F9B6E;
+    --palm-dark:#1F7355;
+    --sand:#FDF6EC;
+    --sand-deep:#F7E9D2;
+    --ink:#10262B;
+    --white:#FFFFFF;
+    --shadow: 0 20px 40px -20px rgba(14,71,73,0.35);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Manrope', sans-serif;
+    color:var(--ink);
+    background:var(--sand);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    margin:0;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+  }
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  ul{margin:0;padding:0;list-style:none;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:0.72rem;
+    font-weight:600;
+  }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:14px 26px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:0.95rem;
+    cursor:pointer;
+    border:2px solid transparent;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{
+    background:var(--sunset-orange);
+    color:var(--white);
+    box-shadow:0 10px 24px -10px rgba(255,107,74,0.7);
+  }
+  .btn-primary:hover{background:var(--sunset-orange-dark);}
+  .btn-ghost{
+    background:transparent;
+    border-color:rgba(16,38,43,0.18);
+    color:var(--ink);
+  }
+  .btn-ghost:hover{border-color:var(--ink);}
+  .btn-light{
+    background:var(--white);
+    color:var(--ocean-deep);
+  }
+  .btn-light:hover{background:var(--sand);}
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(253,246,236,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(14,71,73,0.08);
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 32px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:1.25rem;
+    color:var(--ocean-deep);
+  }
+  .logo-mark{
+    width:34px;height:34px;
+    border-radius:10px;
+    background:linear-gradient(135deg, var(--sunset-orange), var(--golden));
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .nav-links{
+    display:flex;
+    gap:34px;
+    align-items:center;
+    font-weight:600;
+    font-size:0.94rem;
+  }
+  .nav-links a{
+    color:var(--ocean-deep);
+    opacity:0.75;
+    transition:opacity .15s ease;
+    position:relative;
+  }
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{display:flex;align-items:center;gap:16px;}
+
+  @media(max-width:880px){
+    .nav-links{display:none;}
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    background:linear-gradient(180deg, #0E4749 0%, #146B66 46%, #FF8D5C 100%);
+    overflow:hidden;
+    padding:88px 0 0;
+  }
+  .hero-sun{
+    position:absolute;
+    right:8%;
+    top:60px;
+    width:260px;height:260px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 32%, #FFE28A, var(--golden) 55%, var(--sunset-orange) 100%);
+    box-shadow:0 0 90px 20px rgba(255,185,43,0.45);
+    opacity:0.9;
+  }
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    max-width:1180px;
+    margin:0 auto;
+    padding:70px 32px 160px;
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:40px;
+    align-items:center;
+  }
+  .hero-eyebrow{
+    color:var(--golden);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .hero-eyebrow::before{
+    content:"";
+    width:26px;height:2px;
+    background:var(--golden);
+    display:inline-block;
+  }
+  .hero h1{
+    color:var(--white);
+    font-size:clamp(2.4rem, 4.6vw, 3.85rem);
+    font-weight:600;
+    max-width:640px;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--golden);
+  }
+  .hero p.sub{
+    color:rgba(255,255,255,0.86);
+    font-size:1.12rem;
+    max-width:520px;
+    margin-top:22px;
+    line-height:1.55;
+  }
+  .hero-actions{
+    display:flex;
+    gap:16px;
+    margin-top:36px;
+    flex-wrap:wrap;
+  }
+  .hero-badges{
+    display:flex;
+    gap:26px;
+    margin-top:52px;
+    flex-wrap:wrap;
+  }
+  .hero-badge{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:var(--white);
+    font-size:0.86rem;
+    font-weight:600;
+  }
+  .hero-badge .dot{
+    width:8px;height:8px;
+    border-radius:50%;
+    background:var(--golden);
+    flex-shrink:0;
+  }
+  .hero-visual{
+    position:relative;
+    z-index:2;
+  }
+  .palm{
+    position:absolute;
+    z-index:1;
+    opacity:0.9;
+  }
+
+  /* Tide divider - signature element */
+  .tide{
+    display:block;
+    width:100%;
+    height:auto;
+    margin-bottom:-2px;
+  }
+  .tide-sand{ position:relative; }
+
+  /* ===== TRUST STRIP ===== */
+  .trust-strip{
+    background:var(--sand);
+    padding:0 0 64px;
+  }
+  .trust-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:24px;
+    margin-top:-90px;
+    position:relative;
+    z-index:5;
+  }
+  .trust-card{
+    background:var(--white);
+    border-radius:18px;
+    padding:26px 22px;
+    box-shadow:var(--shadow);
+    text-align:left;
+  }
+  .trust-card .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:1.9rem;
+    font-weight:600;
+    color:var(--sunset-orange);
+  }
+  .trust-card .label{
+    margin-top:6px;
+    font-size:0.88rem;
+    font-weight:600;
+    color:var(--ocean-deep);
+    opacity:0.8;
+  }
+  @media(max-width:900px){
+    .trust-grid{grid-template-columns:repeat(2,1fr);}
+    .hero-inner{grid-template-columns:1fr;padding-bottom:120px;}
+    .hero-sun{width:160px;height:160px;top:20px;right:20px;}
+  }
+
+  /* ===== SECTION HEADERS ===== */
+  .section{padding:110px 0;}
+  .section-head{
+    max-width:640px;
+    margin:0 0 56px;
+  }
+  .section-head .eyebrow{color:var(--sunset-orange-dark);margin-bottom:14px;display:block;}
+  .section-head h2{
+    font-size:clamp(1.9rem,3.2vw,2.6rem);
+    color:var(--ocean-deep);
+    font-weight:600;
+  }
+  .section-head p{
+    margin-top:16px;
+    font-size:1.05rem;
+    color:rgba(16,38,43,0.7);
+    line-height:1.6;
+  }
+  .center{text-align:center;margin-left:auto;margin-right:auto;}
+
+  /* ===== SERVICES / PRICING ===== */
+  .pricing-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:26px;
+    align-items:stretch;
+  }
+  .plan{
+    background:var(--white);
+    border-radius:26px;
+    padding:0;
+    box-shadow:0 16px 32px -18px rgba(14,71,73,0.25);
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    border:2px solid transparent;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .plan:hover{transform:translateY(-6px);box-shadow:0 26px 44px -18px rgba(14,71,73,0.32);}
+  .plan.featured{
+    border-color:var(--sunset-orange);
+    background:linear-gradient(180deg, #FFF7F0 0%, #FFFFFF 40%);
+  }
+  .plan-wave{
+    width:100%;
+    height:46px;
+    display:block;
+  }
+  .plan-badge{
+    position:absolute;
+    top:-14px;
+    right:28px;
+    background:var(--sunset-orange);
+    color:var(--white);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    font-weight:600;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    padding:7px 14px;
+    border-radius:999px;
+    box-shadow:0 8px 18px -6px rgba(255,107,74,0.6);
+  }
+  .plan-body{padding:8px 34px 36px;flex:1;display:flex;flex-direction:column;}
+  .plan-name{
+    font-size:1.35rem;
+    color:var(--ocean-deep);
+    font-weight:600;
+  }
+  .plan-tagline{
+    margin-top:8px;
+    font-size:0.92rem;
+    color:rgba(16,38,43,0.62);
+    line-height:1.5;
+  }
+  .plan-price{
+    margin-top:24px;
+    display:flex;
+    align-items:baseline;
+    gap:6px;
+  }
+  .plan-price .amount{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:2.5rem;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .plan-price .period{
+    font-size:0.9rem;
+    color:rgba(16,38,43,0.55);
+    font-weight:600;
+  }
+  .plan-features{
+    margin-top:26px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    flex:1;
+  }
+  .plan-features li{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    font-size:0.93rem;
+    line-height:1.4;
+    color:var(--ink);
+  }
+  .plan-features li svg{flex-shrink:0;margin-top:2px;}
+  .plan .btn{
+    margin-top:30px;
+    justify-content:center;
+    width:100%;
+  }
+
+  @media(max-width:960px){
+    .pricing-grid{grid-template-columns:1fr;}
+  }
+
+  /* ===== MEMBERSHIP BAND ===== */
+  .membership{
+    background:linear-gradient(120deg, var(--palm-dark), var(--palm) 60%, #3DAE7C);
+    position:relative;
+    overflow:hidden;
+    border-radius:32px;
+    padding:64px 56px;
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:48px;
+    align-items:center;
+    color:var(--white);
+  }
+  .membership::after{
+    content:"";
+    position:absolute;
+    right:-60px;top:-60px;
+    width:260px;height:260px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,185,43,0.35), transparent 70%);
+  }
+  .membership .eyebrow{color:var(--golden);}
+  .membership h2{
+    color:var(--white);
+    font-size:clamp(1.7rem,2.8vw,2.3rem);
+    margin-top:14px;
+    font-weight:600;
+  }
+  .membership p{
+    margin-top:16px;
+    color:rgba(255,255,255,0.88);
+    line-height:1.6;
+    font-size:1.02rem;
+  }
+  .membership-price{
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+    margin-top:26px;
+  }
+  .membership-price .amount{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:2.8rem;
+    font-weight:600;
+  }
+  .membership-card{
+    background:rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.25);
+    border-radius:22px;
+    padding:32px;
+    backdrop-filter:blur(6px);
+  }
+  .membership-card ul{display:flex;flex-direction:column;gap:16px;}
+  .membership-card li{
+    display:flex;
+    gap:12px;
+    font-size:0.95rem;
+    line-height:1.4;
+  }
+  @media(max-width:900px){
+    .membership{grid-template-columns:1fr;padding:44px 26px;border-radius:24px;}
+  }
+
+  /* ===== HOW IT WORKS ===== */
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:32px;
+  }
+  .step{
+    padding:34px 28px;
+    background:var(--white);
+    border-radius:20px;
+    border:1px solid rgba(14,71,73,0.08);
+  }
+  .step .step-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.85rem;
+    font-weight:600;
+    color:var(--sunset-orange);
+    background:#FFEFE9;
+    padding:4px 10px;
+    border-radius:999px;
+    display:inline-block;
+  }
+  .step h3{
+    margin-top:18px;
+    font-size:1.2rem;
+    color:var(--ocean-deep);
+    font-weight:600;
+  }
+  .step p{
+    margin-top:10px;
+    font-size:0.94rem;
+    color:rgba(16,38,43,0.68);
+    line-height:1.55;
+  }
+  @media(max-width:900px){.steps{grid-template-columns:1fr;}}
+
+  /* ===== SERVICE AREA ===== */
+  .areas{
+    background:var(--ocean-deep);
+    color:var(--white);
+    border-radius:32px;
+    padding:56px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+  }
+  .areas h2{color:var(--white);font-size:1.9rem;font-weight:600;}
+  .areas p{color:rgba(255,255,255,0.75);margin-top:14px;line-height:1.6;}
+  .area-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:24px;
+  }
+  .area-tags span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+    padding:8px 14px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.18);
+  }
+  @media(max-width:900px){.areas{grid-template-columns:1fr;padding:36px 26px;border-radius:24px;}}
+
+  /* ===== BOOKING ===== */
+  .booking{
+    background:linear-gradient(180deg, var(--sand-deep), var(--sand));
+    border-radius:32px;
+    padding:64px 56px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+    align-items:center;
+  }
+  .booking-copy .eyebrow{color:var(--sunset-orange-dark);}
+  .booking-copy h2{
+    margin-top:16px;
+    color:var(--ocean-deep);
+    font-size:clamp(1.8rem,3vw,2.4rem);
+    font-weight:600;
+  }
+  .booking-copy p{
+    margin-top:16px;
+    color:rgba(16,38,43,0.7);
+    line-height:1.6;
+    font-size:1.02rem;
+  }
+  .booking-copy .btn{margin-top:28px;}
+  .calendly-card{
+    background:var(--white);
+    border-radius:24px;
+    box-shadow:var(--shadow);
+    padding:32px;
+    text-align:center;
+  }
+  .calendly-card .cal-icon{
+    width:56px;height:56px;
+    border-radius:16px;
+    background:linear-gradient(135deg, var(--sunset-orange), var(--golden));
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 18px;
+  }
+  .calendly-card h3{font-size:1.15rem;color:var(--ocean-deep);font-weight:600;}
+  .calendly-card p{margin-top:8px;font-size:0.9rem;color:rgba(16,38,43,0.62);}
+  .calendly-slots{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:22px;
+  }
+  .calendly-slots button{
+    font-family:'Manrope',sans-serif;
+    font-weight:600;
+    font-size:0.9rem;
+    padding:12px 16px;
+    border-radius:12px;
+    border:1.5px solid rgba(14,71,73,0.15);
+    background:var(--white);
+    color:var(--ocean-deep);
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .calendly-slots button:hover{border-color:var(--sunset-orange);background:#FFF6F2;}
+  .calendly-note{
+    margin-top:20px;
+    font-size:0.78rem;
+    color:rgba(16,38,43,0.5);
+  }
+  @media(max-width:900px){.booking{grid-template-columns:1fr;padding:40px 26px;border-radius:24px;}}
+
+  /* ===== SOCIAL ===== */
+  .social{
+    text-align:center;
+    padding-top:20px;
+  }
+  .social h2{
+    color:var(--ocean-deep);
+    font-size:clamp(1.7rem,2.8vw,2.2rem);
+    font-weight:600;
+  }
+  .social p{
+    margin-top:12px;
+    color:rgba(16,38,43,0.65);
+    max-width:520px;
+    margin-left:auto;margin-right:auto;
+  }
+  .social-links{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    margin-top:34px;
+    flex-wrap:wrap;
+  }
+  .social-links a{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:var(--white);
+    padding:14px 22px;
+    border-radius:999px;
+    box-shadow:0 10px 22px -14px rgba(14,71,73,0.35);
+    font-weight:700;
+    font-size:0.92rem;
+    color:var(--ocean-deep);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .social-links a:hover{transform:translateY(-3px);box-shadow:0 16px 28px -14px rgba(14,71,73,0.4);}
+  .social-links .icon-wrap{
+    width:26px;height:26px;
+    border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    color:var(--white);
+  }
+  .ig .icon-wrap{background:linear-gradient(135deg,#FEDA75,#FA7E1E,#D62976,#962FBF);}
+  .tw .icon-wrap{background:#0E4749;}
+  .fb .icon-wrap{background:#146B66;}
+  .yelp .icon-wrap{background:var(--sunset-orange);}
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:var(--ink);
+    color:rgba(255,255,255,0.7);
+    padding:56px 0 30px;
+    margin-top:60px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:36px;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .footer-logo{
+    display:flex;align-items:center;gap:10px;
+    color:var(--white);
+    font-family:'Fraunces',serif;
+    font-size:1.2rem;
+    font-weight:700;
+  }
+  footer .col h4{
+    color:var(--white);
+    font-size:0.82rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    font-family:'IBM Plex Mono',monospace;
+    margin-bottom:16px;
+  }
+  footer .col ul{display:flex;flex-direction:column;gap:10px;font-size:0.92rem;}
+  footer .col a:hover{color:var(--white);}
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    padding-top:26px;
+    font-size:0.82rem;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  @media(max-width:800px){
+    .footer-grid{grid-template-columns:1fr;}
+  }
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media(prefers-reduced-motion:reduce){
+    .reveal{transition:none;opacity:1;transform:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">
+      <span class="logo-mark">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 6 8 6 13a6 6 0 0012 0c0-5-6-11-6-11z" fill="#0E4749"/></svg>
+      </span>
+      LA Pest Co.
+    </div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#membership">Membership</a>
+      <a href="#how">How it works</a>
+      <a href="#areas">Service Area</a>
+      <a href="#social">Follow us</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#booking" class="btn btn-primary">Book a Free Inspection</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-sun"></div>
+  <div class="hero-inner">
+    <div>
+      <span class="hero-eyebrow eyebrow">West Coast • Licensed &amp; Insured</span>
+      <h1>Pests don't stand a chance <em>against the coast.</em></h1>
+      <p class="sub">Friendly, thorough pest control for homes and businesses across West LA — from Santa Monica to Culver City. We treat the problem, not just the symptom, and we show up when we say we will.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn btn-primary">Book a Free Inspection</a>
+        <a href="#services" class="btn btn-ghost" style="border-color:rgba(255,255,255,0.4); color:#fff;">View Plans &amp; Pricing</a>
+      </div>
+      <div class="hero-badges">
+        <div class="hero-badge"><span class="dot"></span> Same-week appointments</div>
+        <div class="hero-badge"><span class="dot"></span> Pet &amp; family-safe options</div>
+        <div class="hero-badge"><span class="dot"></span> 100% satisfaction guarantee</div>
+      </div>
+    </div>
+  </div>
+  <svg class="tide" viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <path d="M0,64 C240,120 480,0 720,48 C960,96 1200,32 1440,64 L1440,120 L0,120 Z" fill="#FDF6EC"></path>
+  </svg>
+</section>
+
+<div class="trust-strip">
+  <div class="wrap">
+    <div class="trust-grid reveal">
+      <div class="trust-card">
+        <div class="num">12+</div>
+        <div class="label">years serving West LA</div>
+      </div>
+      <div class="trust-card">
+        <div class="num">4.9★</div>
+        <div class="label">average customer rating</div>
+      </div>
+      <div class="trust-card">
+        <div class="num">24hr</div>
+        <div class="label">response time, guaranteed</div>
+      </div>
+      <div class="trust-card">
+        <div class="num">100%</div>
+        <div class="label">satisfaction, or we re-treat free</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Services &amp; Pricing</span>
+      <h2>Three ways to keep your home pest-free</h2>
+      <p>Every plan starts with a full inspection so we treat what's actually there — not a generic checklist. Pick the coverage that matches your property, and upgrade or downgrade any time.</p>
+    </div>
+
+    <div class="pricing-grid">
+
+      <div class="plan reveal">
+        <svg class="plan-wave" viewBox="0 0 400 46" preserveAspectRatio="none"><path d="M0,20 C100,45 300,0 400,20 L400,0 L0,0 Z" fill="#DCEEEA"></path></svg>
+        <div class="plan-body">
+          <div class="plan-name">Coastline Basic</div>
+          <p class="plan-tagline">A solid first line of defense for smaller homes and condos dealing with common pests.</p>
+          <div class="plan-price"><span class="amount">$89</span><span class="period">/ visit</span></div>
+          <ul class="plan-features">
+            <li>${check}Exterior perimeter treatment</li>
+            <li>${check}Ant, spider &amp; roach control</li>
+            <li>${check}Cobweb removal (exterior)</li>
+            <li>${check}Entry-point inspection &amp; report</li>
+            <li>${check}30-day service guarantee</li>
+          </ul>
+          <a href="#booking" class="btn btn-ghost">Choose Basic</a>
+        </div>
+      </div>
+
+      <div class="plan featured reveal">
+        <div class="plan-badge">Most Popular</div>
+        <svg class="plan-wave" viewBox="0 0 400 46" preserveAspectRatio="none"><path d="M0,20 C100,45 300,0 400,20 L400,0 L0,0 Z" fill="#FFE3D3"></path></svg>
+        <div class="plan-body">
+          <div class="plan-name">Full Shield</div>
+          <p class="plan-tagline">Complete interior &amp; exterior protection — our most requested plan for single-family homes.</p>
+          <div class="plan-price"><span class="amount">$149</span><span class="period">/ visit</span></div>
+          <ul class="plan-features">
+            <li>${check}Everything in Coastline Basic</li>
+            <li>${check}Interior treatment (kitchen, baths, garage)</li>
+            <li>${check}Rodent exclusion &amp; trap placement</li>
+            <li>${check}Termite &amp; wood-pest visual inspection</li>
+            <li>${check}Attic &amp; crawlspace check</li>
+            <li>${check}90-day service guarantee</li>
+          </ul>
+          <a href="#booking" class="btn btn-primary">Choose Full Shield</a>
+        </div>
+      </div>
+
+      <div class="plan reveal">
+        <svg class="plan-wave" viewBox="0 0 400 46" preserveAspectRatio="none"><path d="M0,20 C100,45 300,0 400,20 L400,0 L0,0 Z" fill="#D9F0E4"></path></svg>
+        <div class="plan-body">
+          <div class="plan-name">Total Defense</div>
+          <p class="plan-tagline">Our most comprehensive plan for larger properties, multi-unit buildings, or persistent problems.</p>
+          <div class="plan-price"><span class="amount">$229</span><span class="period">/ visit</span></div>
+          <ul class="plan-features">
+            <li>${check}Everything in Full Shield</li>
+            <li>${check}Termite bait station installation</li>
+            <li>${check}Wasp nest &amp; hive removal</li>
+            <li>${check}Bed bug heat-assisted treatment</li>
+            <li>${check}Priority same-week scheduling</li>
+            <li>${check}12-month service guarantee</li>
+          </ul>
+          <a href="#booking" class="btn btn-ghost">Choose Total Defense</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="membership" style="padding-top:0;">
+  <div class="wrap">
+    <div class="membership reveal">
+      <div>
+        <span class="eyebrow">Membership</span>
+        <h2>The Pest-Free Membership</h2>
+        <p>Stop booking one-off visits. Our subscription keeps a standing treatment schedule on your property year-round, so pests never get a foothold in the first place — and members get priority booking and better rates on everything else we do.</p>
+        <div class="membership-price">
+          <span class="amount">$59</span>
+          <span class="period" style="color:rgba(255,255,255,0.85);">/ month, billed quarterly</span>
+        </div>
+        <a href="#booking" class="btn btn-light" style="margin-top:26px;">Start Your Membership</a>
+      </div>
+      <div class="membership-card">
+        <ul>
+          <li>${leaf}Quarterly full-property treatments (4x/year)</li>
+          <li>${leaf}Free re-treatment between visits if pests return</li>
+          <li>${leaf}20% off any add-on service (termites, rodents, bed bugs)</li>
+          <li>${leaf}Priority scheduling — jump the queue, even in peak season</li>
+          <li>${leaf}Free annual termite &amp; moisture inspection</li>
+          <li>${leaf}No long-term contract — cancel anytime</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">How It Works</span>
+      <h2>From first call to pest-free, in three steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="step-num">01</span>
+        <h3>Book your free inspection</h3>
+        <p>Grab a slot online or give us a call. We'll walk your property, identify the problem, and recommend the right plan — no upsell, just an honest read.</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">02</span>
+        <h3>We treat it, thoroughly</h3>
+        <p>Your technician arrives on time, explains exactly what they're doing, and uses pet- and family-safe products wherever possible.</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">03</span>
+        <h3>We keep it that way</h3>
+        <p>Follow-up visits, membership check-ins, and a guarantee that means if pests come back between visits, so do we — free of charge.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="areas" style="padding-top:0;">
+  <div class="wrap">
+    <div class="areas reveal">
+      <div>
+        <span class="eyebrow" style="color:var(--golden);">Service Area</span>
+        <h2>Proudly serving the Westside</h2>
+        <p>Based in West LA and covering the surrounding coastal communities. Not sure if you're in range? Reach out — we're expanding every quarter.</p>
+      </div>
+      <div class="area-tags">
+        <span>Santa Monica</span>
+        <span>Venice</span>
+        <span>Marina Del Rey</span>
+        <span>Culver City</span>
+        <span>Playa Vista</span>
+        <span>Mar Vista</span>
+        <span>Brentwood</span>
+        <span>Pacific Palisades</span>
+        <span>Westwood</span>
+        <span>Manhattan Beach</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="booking">
+  <div class="wrap">
+    <div class="booking reveal">
+      <div class="booking-copy">
+        <span class="eyebrow">Book a Consultation</span>
+        <h2>Let's talk about what's crawling around your place.</h2>
+        <p>Pick a time that works for you and we'll call to walk through your property, your pest history, and the plan that makes sense — free, no pressure.</p>
+        <a href="https://calendly.com/la-pest-control/consultation" target="_blank" rel="noopener" class="btn btn-primary">Open Full Calendar →</a>
+      </div>
+      <div class="calendly-card">
+        <div class="cal-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="white" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Free 15-min consultation</h3>
+        <p>Choose a slot below or open the full scheduler</p>
+        <div class="calendly-slots">
+          <button type="button" onclick="window.open('https://calendly.com/la-pest-control/consultation','_blank')">Today <span>4:00 PM</span></button>
+          <button type="button" onclick="window.open('https://calendly.com/la-pest-control/consultation','_blank')">Tomorrow <span>9:30 AM</span></button>
+          <button type="button" onclick="window.open('https://calendly.com/la-pest-control/consultation','_blank')">Tomorrow <span>2:00 PM</span></button>
+        </div>
+        <p class="calendly-note">Powered by Calendly — connect your real scheduling link to replace this placeholder.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section social" id="social">
+  <div class="wrap">
+    <h2>Follow the crew</h2>
+    <p>Before-and-afters, pest ID tips, and the occasional only-in-LA critter encounter — follow along.</p>
+    <div class="social-links">
+      <a class="ig" href="https://instagram.com/la_pest_control" target="_blank" rel="noopener">
+        <span class="icon-wrap"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="white" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" stroke="white" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="white"/></svg></span>
+        @la_pest_control
+      </a>
+      <a class="tw" href="https://twitter.com/la_pest_control" target="_blank" rel="noopener">
+        <span class="icon-wrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22 5.9c-.7.3-1.5.6-2.3.7.8-.5 1.5-1.3 1.8-2.3-.8.5-1.6.8-2.6 1a4 4 0 00-6.9 3.7A11.5 11.5 0 013 4.9a4.1 4.1 0 001.3 5.4c-.6 0-1.2-.2-1.7-.5v.1c0 1.9 1.4 3.5 3.2 3.9-.6.1-1.1.2-1.7.1.5 1.6 1.9 2.7 3.6 2.7A8.1 8.1 0 012 18.6a11.4 11.4 0 006.2 1.8c7.5 0 11.6-6.2 11.6-11.6v-.5c.8-.6 1.5-1.3 2.2-2.4z" fill="white"/></svg></span>
+        @la_pest_control
+      </a>
+      <a class="fb" href="https://facebook.com/lapestcontrol" target="_blank" rel="noopener">
+        <span class="icon-wrap"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M15 4h-2a5 5 0 00-5 5v2H6v4h2v9h4v-9h3l1-4h-4V9a1 1 0 011-1h3V4z" fill="white"/></svg></span>
+        LA Pest Control
+      </a>
+      <a class="yelp" href="#" target="_blank" rel="noopener">
+        <span class="icon-wrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2l1.8 5.5L19 9l-4.5 3.3L16 18l-4-3.3L8 18l1.5-5.7L5 9l5.2-1.5L12 2z" fill="white"/></svg></span>
+        Reviews on Yelp
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <span class="logo-mark" style="width:30px;height:30px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 6 8 6 13a6 6 0 0012 0c0-5-6-11-6-11z" fill="#0E4749"/></svg>
+          </span>
+          LA Pest Co.
+        </div>
+        <p style="margin-top:16px; max-width:280px; font-size:0.9rem; line-height:1.6;">Friendly, thorough pest control for the West LA coast. Licensed, insured, and locally owned.</p>
+      </div>
+      <div class="col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#services">Services &amp; Pricing</a></li>
+          <li><a href="#membership">Membership</a></li>
+          <li><a href="#areas">Service Area</a></li>
+          <li><a href="#booking">Book a Consultation</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>Contact</h4>
+        <ul>
+          <li>(310) 555-0148</li>
+          <li>hello@lapestco.com</li>
+          <li>Mon–Sat, 7am–7pm</li>
+          <li>@la_pest_control</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 LA Pest Co. All rights reserved.</span>
+      <span>Licensed &amp; Insured — CA PCO #00000</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // simple check/leaf icon injection to keep markup lean
+  const checkSVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><circle cx="12" cy="12" r="11" fill="#2F9B6E"/><path d="M7 12.5l3 3 7-7" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const leafSVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><path d="M4 20c8-1 14-7 15-16-9 1-15 7-16 15 0 .5 0 .8.5 1h.5z" fill="#FFB92B"/></svg>';
+
+  document.querySelectorAll('.plan-features li').forEach(li=>{
+    li.innerHTML = li.innerHTML.replace('${check}', checkSVG);
+  });
+  document.querySelectorAll('.membership-card li').forEach(li=>{
+    li.innerHTML = li.innerHTML.replace('${leaf}', leafSVG);
+  });
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
